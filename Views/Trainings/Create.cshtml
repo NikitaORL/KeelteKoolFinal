@@ -1,0 +1,40 @@
+﻿@model KeelteKool.Models.Training
+
+<h2>Lisa koolitus</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Kursus</label>
+        @Html.DropDownList("CourseId", (SelectList)ViewBag.Courses, "Vali kursus", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Õpetaja</label>
+        @Html.DropDownList("TeacherId", (SelectList)ViewBag.Teachers, "Vali õpetaja", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.AlgusKuupaev)
+        @Html.TextBoxFor(m => m.AlgusKuupaev, new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.LoppKuupaev)
+        @Html.TextBoxFor(m => m.LoppKuupaev, new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Hind)
+        @Html.TextBoxFor(m => m.Hind, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.MaxOsalejaid)
+        @Html.TextBoxFor(m => m.MaxOsalejaid, new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-success">Salvesta</button>
+}

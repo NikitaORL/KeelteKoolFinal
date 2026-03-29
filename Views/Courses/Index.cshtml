@@ -1,0 +1,39 @@
+@model IEnumerable<KeelteKool.Models.Course>
+
+<h2>Kursuste haldus</h2>
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a href="@Url.Action("Create")" class="btn btn-success">
+            Lisa kursus
+        </a>
+    </p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nimetus</th>
+            <th>Keel</th>
+            <th>Tase</th>
+            <th>Kirjeldus</th>
+            <th>Toimingud</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nimetus</td>
+                <td>@item.Keel</td>
+                <td>@item.Tase</td>
+                <td>@item.Kirjeldus</td>
+                <td>
+                    <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-warning btn-sm">Muuda</a>
+                    <a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-danger btn-sm">Kustuta</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

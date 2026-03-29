@@ -1,0 +1,17 @@
+﻿@model KeelteKool.Models.Training
+
+<h2>Kustuta koolitus</h2>
+
+<div>
+    <h4>@Model.Course.Nimetus — @Model.Teacher.Nimi</h4>
+    <p>Algus: @Model.AlgusKuupaev.ToShortDateString()</p>
+    <p>Lõpp: @Model.LoppKuupaev.ToShortDateString()</p>
+    <p>Hind: @Model.Hind €</p>
+
+    @using (Html.BeginForm("DeleteConfirmed", "Trainings", new { id = Model.Id }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Kustuta</button>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">Tagasi</a>
+    }
+</div>

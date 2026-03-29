@@ -1,0 +1,12 @@
+@model KeelteKool.Models.Course
+
+<h2>Kustuta kursus</h2>
+
+<p>Kas oled kindel, et soovid kustutada kursuse <strong>@Model.Nimetus</strong>?</p>
+
+@using (Html.BeginForm("DeleteConfirmed", "Courses", new { id = Model.Id }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Kustuta</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Tagasi</a>
+}

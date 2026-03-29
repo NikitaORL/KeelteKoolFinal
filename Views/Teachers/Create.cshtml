@@ -1,0 +1,31 @@
+﻿@model KeelteKool.Models.Teacher
+
+<h2>Lisa õpetaja</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Nimi)
+        @Html.TextBoxFor(m => m.Nimi, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Kvalifikatsioon)
+        @Html.TextBoxFor(m => m.Kvalifikatsioon, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.FotoPath)
+        @Html.TextBoxFor(m => m.FotoPath, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Kasutaja (email)</label>
+        @Html.DropDownList("ApplicationUserId", (SelectList)ViewBag.Users, "Vali kasutaja", new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-success">Salvesta</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Tagasi</a>
+}
